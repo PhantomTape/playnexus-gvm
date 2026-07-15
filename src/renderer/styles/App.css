@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display:wght@400&family=Exo+2:wght@300;400;600;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #000814;
+  color: #00d4ff;
+  font-family: 'Major Mono Display', 'Courier New', monospace;
+}
+
+/* Holographic Security Grid Background */
+.holographic-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  background: 
+    radial-gradient(ellipse at 30% 25%, rgba(0, 212, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 75%, rgba(0, 255, 200, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(100, 200, 255, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #000814 0%, #001122 50%, #000814 100%);
+}
+
+/* Security Grid Lines */
+.security-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-scan 25s linear infinite;
+  opacity: 0.4;
+  mix-blend-mode: screen;
+}
+
+@keyframes grid-scan {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(60px, 60px); }
+}
+
+/* Holographic Scan Beams */
+.scan-beam {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 212, 255, 0.8),
+    rgba(0, 255, 200, 0.8),
+    rgba(0, 212, 255, 0.8),
+    transparent
+  );
+  animation: beam-sweep 8s linear infinite;
+  box-shadow: 
+    0 0 20px rgba(0, 212, 255, 0.8),
+    0 0 40px rgba(0, 255, 200, 0.6);
+}
+
+@keyframes beam-sweep {
+  0% { 
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% { 
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Security Nodes */
+.security-node {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 212, 255, 0.6);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.3), transparent);
+  box-shadow: 
+    0 0 20px rgba(0, 212, 255, 0.8),
+    0 0 40px rgba(0, 255, 200, 0.6);
+  animation: node-pulse 4s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 
+      0 0 20px rgba(0, 212, 255, 0.8),
+      0 0 40px rgba(0, 255, 200, 0.6);
+  }
+  50% {
+    transform: scale(1.4);
+    box-shadow: 
+      0 0 30px rgba(0, 212, 255, 1),
+      0 0 60px rgba(0, 255, 200, 0.8);
+  }
+}
+
+/* Connection Lines */
+.connection-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 212, 255, 0.4),
+    rgba(0, 255, 200, 0.4),
+    transparent
+  );
+  animation: line-pulse 3s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+
+@keyframes line-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* Holographic Glitch */
+.holo-glitch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 212, 255, 0.03) 2px,
+    rgba(0, 212, 255, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: glitch-scan 6s linear infinite;
+  mix-blend-mode: overlay;
+}
+
+@keyframes glitch-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Main Content Layout */
+.main-content {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 500px 1fr;
+  gap: 24px;
+  padding: 70px 24px 50px 24px;
+  height: calc(100vh - 80px);
+  overflow: hidden;
+}
+
+/* Holographic Glass Panels */
+.holo-glass-panel {
+  background: 
+    linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 255, 200, 0.08) 100%),
+    rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: 18px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 90px rgba(0, 212, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-glass-panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 15px,
+      rgba(0, 212, 255, 0.06) 15px,
+      rgba(0, 212, 255, 0.06) 30px
+    );
+  animation: holo-rotate 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes holo-rotate {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.holo-glass-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 18px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.6),
+    rgba(0, 255, 200, 0.5),
+    rgba(100, 200, 255, 0.4)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Holographic Typography */
+.holo-text {
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 900;
+  background: linear-gradient(
+    135deg,
+    #00d4ff 0%,
+    #00ffc8 50%,
+    #64c8ff 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 
+    0 0 30px rgba(0, 212, 255, 0.6),
+    0 0 60px rgba(0, 255, 200, 0.4);
+  position: relative;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Security Glow Text */
+.security-text {
+  font-family: 'Major Mono Display', monospace;
+  color: #00d4ff;
+  text-shadow: 
+    0 0 10px rgba(0, 212, 255, 0.8),
+    0 0 20px rgba(0, 212, 255, 0.6),
+    0 0 30px rgba(0, 255, 200, 0.4);
+  animation: security-flicker 7s ease-in-out infinite;
+}
+
+@keyframes security-flicker {
+  0%, 100% { 
+    text-shadow: 
+      0 0 10px rgba(0, 212, 255, 0.8),
+      0 0 20px rgba(0, 212, 255, 0.6),
+      0 0 30px rgba(0, 255, 200, 0.4);
+  }
+  50% { 
+    text-shadow: 
+      0 0 15px rgba(0, 212, 255, 1),
+      0 0 30px rgba(0, 255, 200, 0.8),
+      0 0 45px rgba(100, 200, 255, 0.6);
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.6), rgba(0, 255, 200, 0.6));
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.9), rgba(0, 255, 200, 0.9));
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.9);
+}
